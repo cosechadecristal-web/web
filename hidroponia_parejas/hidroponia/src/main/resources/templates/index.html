@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Cosecha de Cristal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #f4f9f4;
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    #mainHeader {
+      display: none;
+      background: linear-gradient(120deg, #228B22, #56c956);
+      color: white;
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      text-shadow: 0 0 10px white;
+    }
+
+    /* ================= SECCIONES ================= */
+    section {
+      display: none;
+      width: 85%;
+      margin: 40px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+
+    /* ====== LOGIN (ANULA ESTILOS GENERALES) ====== */
+#login.login-section {
+  width: 100% !important;
+  height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+    section.active {
+      display: block;
+    }
+
+    /* ================= LOGIN ================= */
+    .login-section {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      z-index: 2000;
+    }
+
+    .login-box {
+      background: white;
+      padding: 60px 50px;
+      border-radius: 25px;
+      text-align: center;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-box h1 {
+      font-size: 38px;
+      color: #1b7d1b;
+      margin-bottom: 20px;
+    }
+
+    .login-box p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #555;
+      margin-bottom: 35px;
+    }
+
+    .login-box button {
+      padding: 14px 40px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      background: #228B22;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #1a6d1a;
+      transform: scale(1.07);
+    }
+
+    footer {
+      background: #228B22;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+
+    /* FORMULARIO */
+    form { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+    input, button, textarea {
+      padding: 10px; border-radius: 8px;
+      border: 2px solid #66bb6a;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button {
+      background: #228B22;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover { background: #1a6d1a; }
+
+     /* TABLA */
+    table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: center; }
+    th { background-color: #228B22; color: white; }
+    tr:hover { background-color: #e8f5e9; }
+
+    /* IMG */
+    .img-container img {
+      width: 100%; border-radius: 15px; height: auto; max-height: 400px; object-fit: cover;
+    }
+
+    /* COLLAGE ( Recursos/ Equipo) */
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .item {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .item:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .item img { width: 100%; height: auto; border-bottom: 2px solid #ddd; transition: transform 0.4s ease; }
+    .item:hover img { transform: scale(1.1); }
+    .item p { padding: 12px; font-size: 14px; color: #333; }
+
+    /* MODAL */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      padding-top: 60px; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      border-radius: 10px;
+      animation: zoom 0.5s;
+    }
+
+    @keyframes zoom {
+      from {transform: scale(0.7);}
+      to {transform: scale(1);}
+    }
+
+    #caption { margin: 15px auto; text-align: center; color: #fff; font-size: 16px; }
+    .close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; }
+    .close:hover { color: #44ff4d; }
+
+    footer { background: #228B22; color: white; padding: 20px; text-align: center; margin-top: 40px; }
+
+    
+  </style>
+</head>
+
+<!-- Modal -->
+  <div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="imgModal">
+    <div id="caption"></div>
+  </div>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="active login-section">
+  <div class="login-box">
+    <h1>🌱 Cosecha de Cristal</h1>
+    <p>
+      Hidroponía inteligente para un futuro sostenible.<br>
+      Ciencia, tecnología y naturaleza en equilibrio.
+    </p>
+    <button onclick="iniciar()">Iniciar</button>
+  </div>
+</section>
+
+<!-- ================= HEADER ================= -->
+<header id="mainHeader">
+  <h1>Cosecha de Cristal</h1>
+  <p>Hidroponía: ciencia que florece 🌸</p>
+  <nav>
+    <a onclick="mostrarSeccion('inicio')">Inicio</a>
+    <a onclick="mostrarSeccion('registro')">Plantas</a>
+    <a onclick="mostrarSeccion('recursos')">Recursos</a>
+    <a onclick="mostrarSeccion('contacto')">Contacto</a>
+    <a onclick="mostrarSeccion('equipo')">Acerca de Nosotros</a>
+  </nav>
+</header>
+
+<!-- ================= INICIO ================= -->
+<!-- SECCIÓN INICIO -->
+<section id="inicio" class="active">
+
+    <h2>🌍 Nuestro Propósito</h2>
+    <p>Promover la hidroponía como un método sostenible...</p>
+  <ul>
+    <li>🌱 Educar sobre la hidroponía</li>
+    <li>💧 Inspirar soluciones eficientes</li>
+    <li>⚡ Facilitar herramientas</li>
+    <li>🌍 Contribuir a un futuro verde</li>
+  </ul>
+  
+  <h2>¿Qué es la Hidroponía?</h2>
+  <p> Emitología: El termino proviene de hidro (agua) y ponos (trabajo) en griego. 
+  </p>
+  <p>Es una tecnica de cultivo que no utliza tierra, sino que las raices de las plantas reciben 
+    una solucion nutritiva disuelta en agua, esto permite un crecimiento controlado y eficiente,
+    siendo una opción mas sostenible en comparación con la agriculturatradicional, es poder generar recursos, alimentos sanos libres
+    de contaminación residual o microbiológica, es aprovechar todos los recursos  y espacios, es cuidar el agua y el planeta 
+    mejorando las condiciones de humedad y temperatura a través de las plantas, es un abanico de posibilidades para hacer de este mundo un mejor lugar, 
+    además tenemos  la posibilidad de hacer negocio a cualquier escala y tener vegetales de alta calidad, es ideal
+    para regiones con escasas disponibilidades de suelo agricola y permite cultivar una variedad de plantas, como hierbas aromaticas y vegetales.
+  </p>
+  <p>Esta técnica se basa en principios científicos, y en México se ha convertido en una manera sencilla de obtener alimentos.
+Existen 3 principales tipos de técnica hidropónica:
+NFT:
+Permite cultivar hortalizas en tubos redondos o cuadrados de PVC, utilizando agua con nutrientes sin ningún tipo de sustrato, es decir, la planta dispone directamente de los minerales que necesita para su crecimiento.
+RAÍZ FLOTANTE:
+Permite cultivar hortalizas en cajones de madera o plástico, sobre una placa de unicel que flota en agua con nutrientes, facilitando el manejo y el espacio del que se dispone.
+EN SUSTRATO:
+Es de las más utilizadas para cultivar hortalizas como los jitomates, ya que por el tamaño no se pueden cultivar en las técnicas antes mencionadas; permite utilizar sustratos como tezontle, agrolita, peat moss, vermiculita, entre otros.
+La hidroponía hace posible cultivar incluso en forma casera, ya que los cultivos hidropónicos se adaptan a cualquier tipo de espacio y condiciones.
+  </p>
+   <h2>⚙️ Características principales</h2>
+<li>🌱Sin suelo: Se prescinde completamente de la tierra.</li>
+<li>🌡️Control de variables: Se ajustan factores como pH, oxigenación, temperatura y concentración de nutrientes.</li>
+<li>Versatilidad: Puede aplicarse en espacios urbanos, zonas áridas o lugares con suelos degradados.</li>
+<li>💻Tecnología: Se apoya en sensores y sistemas automatizados, formando parte de la agricultura de precisión</li>
+
+<h2>🌍 Ventajas de la hidroponía</h2>
+<li>💧Ahorro de agua: Usa hasta un 90% menos agua que la agricultura tradicional.</li>
+<li>🌿Mayor productividad: Las plantas crecen más rápido y con mayor rendimiento.</li>
+<li>🌆Cultivo en cualquier lugar: Ideal para ciudades, invernaderos o regiones con poca tierra fértil.</li>
+<li>Menor uso de pesticidas: Al estar en ambientes controlados, se reducen plagas y enfermedades.</li>
+
+   <div style="text-align:center;">
+    <img src="https://www.jardineriaon.com/wp-content/uploads/2023/05/Aeroponia-Fuente_Hidroponia.mx_.jpg">
+</div>
+<footer>
+  © 2025 Cosecha de Cristal | Hidroponía para un futuro sostenible 🌱
+</footer>
+
+</section>
+
+
+<!-- ================= REGISTRO ================= -->
+<section id="registro">
+  <h1>Registro de Plantas Hidropónicas</h1>
+
+  <form action="/agregar" method="post">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="text" name="tipo" placeholder="Tipo de planta" required>
+    <input type="date" name="fechaSiembra" required>
+    <input type="number" step="0.1" name="nivelNutrientes" placeholder="Nivel de nutrientes" required>
+    <button type="submit">Guardar Planta</button>
+  </form>
+
+  <h2>Lista de Plantas</h2>
+  <table>
+    <tr>
+      <th>#</th>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Tipo</th>
+      <th>Fecha de Siembra</th>
+      <th>Nivel de Nutrientes</th>
+      <th>Acciones</th>
+    </tr>
+    <tr th:each="planta, iterStat : ${plantas}">
+      <td th:text="${iterStat.count}"></td>
+      <td th:text="${planta.id}"></td>
+      <td th:text="${planta.nombre}"></td>
+      <td th:text="${planta.tipo}"></td>
+      <td th:text="${planta.fechaSiembra}"></td>
+      <td th:text="${planta.nivelNutrientes}"></td>
+      <td>
+        <a th:href="@{/editar/{id}(id=${planta.id})}">
+          <button style="background:#228B22; color:white; padding:5px; border-radius:5px;">Editar</button>
+        </a>
+        <a th:href="@{/eliminar/{id}(id=${planta.id})}">
+          <button style="background:#228B22; color:white; padding:5px; border-radius:5px;">Eliminar</button>
+        </a>
+      </td>
+    </tr>
+  </table>
+
+  
+  <h2>Cultivos Hidropónicos</h2>
+ <div class="collage">
+    <div class="item">
+      <img src="img/Albahaca.jpg" alt="Albahaca" onclick="openModal(this)">
+      <p>Albahaca</p>
+    </div>
+    <div class="item">
+      <img src="img/Espinacas.jpg" alt="Espinacas" onclick="openModal(this)">
+      <p>Espinacas</p>
+    </div>
+    <div class="item">
+      <img src="img/Fresas.webp" alt="Fresas" onclick="openModal(this)">
+      <p> Fresas</p>
+    </div>
+
+    <div class="item">
+      <img src="img/Lechuga.avif" alt="Lechuga" onclick="openModal(this)">
+      <p>Lechuga</p>
+    </div>
+    <div class="item">
+      <img src="img/Menta.jpg" alt="Menta" onclick="openModal(this)">
+      <p>Menta</p>
+    </div>
+
+    <div class="item">
+      <img src="img/Tomates.jpg" alt="Tomates" onclick="openModal(this)">
+      <p>Tomates</p>
+    </div>
+  </div>
+
+  <footer>
+  © 2025 Cosecha de Cristal | Hidroponía para un futuro sostenible 🌱
+</footer>
+
+</section>
+
+<!-- ================= RECURSOS ================= -->
+<section id="recursos">
+<h1>Galeria del Proceso del Sistema Hidropónico</h1>
+<html lang="es">
+<head>
+  
+  <style>
+    
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .item {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .item img {
+      width: 100%;
+      height: auto;
+      border-bottom: 2px solid #ddd;
+      transition: transform 0.4s ease;
+    }
+
+    .item:hover img {
+      transform: scale(1.1);
+    }
+
+    .item p {
+      padding: 12px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* Modal */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      padding-top: 60px; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      border-radius: 10px;
+      animation: zoom 0.5s;
+    }
+
+    @keyframes zoom {
+      from {transform: scale(0.7);}
+      to {transform: scale(1);}
+    }
+
+    #caption {
+      margin: 15px auto;
+      text-align: center;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: #44ff4d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="collage">
+    <div class="item">
+      <img src="img/boceto.jpg" alt="Imagen del boceto de nuestro sistema hidroponico" onclick="openModal(this)">
+      <p>Imagen del boceto de nuestro sistema hidropónico</p>
+    </div>
+
+    <div class="item">
+      <img src="img/sistema.jpg" alt="Foto del sistema" onclick="openModal(this)">
+      <p>Foto del sistema </p>
+    </div>
+
+    <div class="item">
+      <img src="img/semillas.jpg" alt="Semillas utilizadas" onclick="openModal(this)">
+      <p>Semillas utilizadas</p>
+    </div>
+
+    <div class="item">
+      <img src="img/suelo.jpg" alt="Suelo preparado" onclick="openModal(this)">
+      <p>Suelo preparado</p>
+    </div>
+
+    <div class="item">
+      <img src="img/huerto.jpg" alt="Huerto en crecimiento" onclick="openModal(this)">
+      <p>Huerto en crecimiento</p>
+    </div>
+  </div>
+
+  <script>
+    function openModal(imgElement) {
+      var modal = document.getElementById("myModal");
+      var modalImg = document.getElementById("imgModal");
+      var captionText = document.getElementById("caption");
+
+      modal.style.display = "block";
+      modalImg.src = imgElement.src;
+      captionText.innerHTML = imgElement.alt;
+    }
+
+    function closeModal() {
+      document.getElementById("myModal").style.display = "none";
+    }
+
+    // Cerrar modal al hacer clic fuera de la imagen
+    window.onclick = function(event) {
+      var modal = document.getElementById("myModal");
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
+ <h1>Manual para crear un sistema hidropónico</h1>
+  <p>Descarga el manual completo en PDF:</p>
+  <a href="/docs/Manual_hidroponia.pdf" download>
+    <button style="background:#228B22; color:white; padding:10px; border-radius:8px;">
+      📥 Descargar Manual
+    </button>
+  </a>
+<footer>
+  © 2025 Cosecha de Cristal | Hidroponía para un futuro sostenible 🌱
+</footer>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section id="contacto">
+  <h1>Contáctanos 📧</h1>
+  <form th:action="@{/contacto}" method="post">
+    <input type="text" name="nombre" placeholder="Tu nombre" required>
+    <input type="email" name="email" placeholder="Tu correo" required>
+    <textarea name="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  <p th:if="${enviado}" style="color:green; text-align:center;">
+    ✅ ¡Mensaje enviado correctamente!
+  </p>
+  <footer>
+  © 2025 Cosecha de Cristal | Hidroponía para un futuro sostenible 🌱
+</footer>
+
+</section>
+
+<!-- ================= EQUIPO ================= -->
+<section id="equipo">
+  <h1>Nuestro Equipo 🖥️</h1>
+  <div class="collage">
+    <div class="item">
+      <img src="img/Jenny.jpg" alt="Jennifer" onclick="openModal(this)">
+      <p>Lider y Desarrolladora</p>
+    </div>
+    <div class="item">
+      <img src="img/Emely.jpg" alt="Emely" onclick="openModal(this)">
+      <p>Desarrolladora</p>
+    </div>
+    <div class="item">
+      <img src="img/Cristina.jpg" alt="Cristina" onclick="openModal(this)">
+      <p> Documentadora</p>
+    </div>
+
+    <div class="item">
+      <img src="img/Pomposo.jpg" alt="Lizbeth" onclick="openModal(this)">
+      <p>Analista</p>
+    </div>
+    <div class="item">
+      <img src="img/Chivis.jpg" alt="Carlos David" onclick="openModal(this)">
+      <p>Analista</p>
+    </div>
+
+    <div class="item">
+      <img src="img/Rosa.jpg" alt="Rosaisela" onclick="openModal(this)">
+      <p>Tester</p>
+    </div>
+  </div>
+
+<footer>
+  © 2025 Cosecha de Cristal | Hidroponía para un futuro sostenible 🌱
+</footer>
+
+<script>
+  function iniciar() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("mainHeader").style.display = "block";
+    mostrarSeccion("inicio");
+  }
+
+  function mostrarSeccion(id) {
+    const secciones = document.querySelectorAll("section");
+    secciones.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>
